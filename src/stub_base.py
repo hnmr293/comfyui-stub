@@ -297,6 +297,9 @@ class Workflow:
                 if "status" not in data:
                     time.sleep(0.01)
                     continue
+                if data["status"].get("status_str", "") == "error":
+                    msg = data["status"].get("messages", "unknown error")
+                    raise RuntimeError(msg)
                 completed = data["status"].get("completed", False)
                 if not completed:
                     time.sleep(0.01)
@@ -331,6 +334,9 @@ class Workflow:
                     if "status" not in data:
                         await asyncio.sleep(0.01)
                         continue
+                    if data["status"].get("status_str", "") == "error":
+                        msg = data["status"].get("messages", "unknown error")
+                        raise RuntimeError(msg)
                     completed = data["status"].get("completed", False)
                     if not completed:
                         await asyncio.sleep(0.01)
