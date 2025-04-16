@@ -236,8 +236,11 @@ def _create_class_def(defn: NodeDefn1) -> str:
         """.rstrip()
     methods_list.append(method)
 
+    input_types1 = ", ".join([f"ComfyInput[{ty}]" for ty in input_types])
+    if len(input_types1) == 0:
+        input_types1 = "()"
     method = f"""
-    def inputs(self) -> tuple[{", ".join([f"ComfyInput[{ty}]" for ty in input_types])}]: return super().inputs()
+    def inputs(self) -> tuple[{input_types1}]: return super().inputs()
         """.rstrip()
     methods_list.append(method)
 
@@ -289,8 +292,11 @@ def _create_class_def(defn: NodeDefn1) -> str:
         """.rstrip()
     methods_list.append(method)
 
+    output_types1 = ", ".join([f"ComfyOutput[{ty}]" for ty in output_types])
+    if len(output_types1) == 0:
+        output_types1 = "()"
     method = f"""
-    def outputs(self) -> tuple[{", ".join([f"ComfyOutput[{ty}]" for ty in output_types])}]: return super().outputs()
+    def outputs(self) -> tuple[{output_types1}]: return super().outputs()
         """.rstrip()
     methods_list.append(method)
 
