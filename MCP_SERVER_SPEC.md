@@ -4,6 +4,11 @@
 
 ComfyUI のワークフローをプログラム的に構築・操作するための MCP（Model Context Protocol）サーバーを実装する。HTTP over stdio プロトコルを使用し、リモート MCP サーバーとして動作する。
 
+## 関連ファイル
+計画: MCP_IMPLEMENTATION_PLAN.md
+進捗: MCP_PROGRESS.md
+詳細: MCP_PROGRESS_DETAILS.md
+
 ## エンドポイント
 
 - **URL**: `/node-api-workflow/mcp`
