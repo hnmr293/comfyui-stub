@@ -15,8 +15,15 @@ comfyui-stub/
 │   ├── defn.py         # ノード定義の収集
 │   ├── gen_stub.py     # Python スタブファイルの生成
 │   ├── make_json.py    # JSON Schema の生成
-│   └── stub_base.py    # スタブファイルの基底クラス
+│   ├── stub_base.py    # スタブファイルの基底クラス
+│   └── mcp/            # MCPサーバー関連
+│       ├── __init__.py
+│       ├── protocol.py # プロトコルハンドラー
+│       ├── workflow.py # ワークフロー管理
+│       ├── tools.py    # ツール実装
+│       └── server.py   # MCPサーバー本体
 ├── test/               # テストファイル
+│   └── mcp/            # MCPテスト
 ├── schemas/            # JSON Schema のサンプル
 └── images/             # ドキュメント用の画像
 ```

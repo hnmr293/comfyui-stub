@@ -4,6 +4,7 @@ node definition
 
 from dataclasses import dataclass
 from abc import ABC
+from typing import Iterator
 
 # ComfyUI imports
 from nodes import NODE_CLASS_MAPPINGS
@@ -166,3 +167,15 @@ def collect_defns() -> dict[str, NodeDefn]:
         defn = _create_defn(name, klass)
         result[name] = defn
     return result
+
+
+def enum_defns() -> Iterator[tuple[str, NodeDefn]]:
+    for name, klass in NODE_CLASS_MAPPINGS.items():
+        defn = _create_defn(name, klass)
+        yield name, defn
+
+
+def get_defn(name: str) -> NodeDefn | None:
+    for name1, defn in enum_defns():
+        if name1 == name:
+            return defn

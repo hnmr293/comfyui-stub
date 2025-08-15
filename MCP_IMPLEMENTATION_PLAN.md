@@ -50,15 +50,27 @@ ComfyUI Workflow MCP Server の実装計画書です。MCP_SERVER_SPEC.md の仕
 
 ```
 comfyui-stub/
+├── __init__.py             # エンドポイント登録
 ├── src/
-│   ├── mcp_server.py       # MCPサーバー本体
-│   ├── mcp_protocol.py     # プロトコルハンドラー
-│   ├── workflow_manager.py # ワークフロー管理
-│   └── mcp_tools.py        # ツール実装
+│   ├── defn.py            # 既存：ノード定義の収集
+│   ├── gen_stub.py        # 既存：Python スタブファイルの生成
+│   ├── make_json.py       # 既存：JSON Schema の生成
+│   ├── stub_base.py       # 既存：スタブファイルの基底クラス
+│   └── mcp/               # MCPサーバー関連
+│       ├── __init__.py
+│       ├── protocol.py    # プロトコルハンドラー
+│       ├── workflow.py    # ワークフロー管理
+│       ├── tools.py       # ツール実装
+│       └── server.py      # MCPサーバー本体
 ├── test/
-│   ├── test_mcp_server.py  # MCPサーバーテスト
-│   └── test_workflow.py    # ワークフローテスト
-└── __init__.py             # エンドポイント登録
+│   ├── 既存のテストファイル...
+│   └── mcp/               # MCPサーバーテスト
+│       ├── __init__.py
+│       ├── test_protocol.py
+│       ├── test_workflow.py
+│       └── test_server.py
+├── schemas/               # 既存
+└── images/                # 既存
 ```
 
 ## 技術的考慮事項

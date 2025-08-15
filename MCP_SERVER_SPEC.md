@@ -100,7 +100,10 @@ ComfyUI のワークフローをプログラム的に構築・操作するため
 **成功時のcontent**:
 ```json
 {
-  "node_id": "uuid-yyyy-yyyy-yyyy"
+  "node_id": "uuid-yyyy-yyyy-yyyy",
+  "node": {
+    ...
+  }
 }
 ```
 
@@ -180,9 +183,7 @@ ComfyUI のワークフローをプログラム的に構築・操作するため
 
 **成功時のcontent**:
 ```json
-{
-  "success": true
-}
+{}
 ```
 
 ### 7. validate - ワークフローの検証
@@ -219,6 +220,49 @@ ComfyUI のワークフローをプログラム的に構築・操作するため
     }
   ],
   "warnings": []
+}
+```
+
+### 8. search_node - ノードの検索
+
+ノード名で検索し、該当するノードタイプのリストを返す。
+
+**パラメータ**:
+```json
+{
+  "name": "search_node",
+  "arguments": {
+    "query": "image",
+    "limit": 10
+  }
+}
+```
+
+**成功時のcontent**:
+```json
+{
+  "result": [
+    {
+      "EmptyLatentImage": {
+        "input": {
+          "required": {
+            "width": ["INT", {"default": 512, "min": 16, "max": 4096, "step": 8}],
+            "height": ["INT", {"default": 512, "min": 16, "max": 4096, "step": 8}],
+            "batch_size": ["INT", {"default": 1, "min": 1, "max": 4096}]
+          }
+        },
+        "output": ["LATENT"],
+        "output_is_list": [false],
+        "output_name": ["LATENT"],
+        "name": "Empty Latent Image",
+        "display_name": "Empty Latent Image",
+        "description": "Create a blank latent image",
+        "python_module": "custom_nodes.comfyui_nodes",
+        "category": "latent",
+        "output_node": false
+      }
+    }
+  ]
 }
 ```
 
